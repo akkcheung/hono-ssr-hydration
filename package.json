@@ -1,0 +1,14 @@
+{
+  "name": "hono-ssr-hydration",
+  "scripts": {
+    "_dev": "bun run --hot src/server.js",
+    "_dev:client": "bun build.js",
+    "dev": "bun --watch src/server.js"
+  },
+  "dependencies": {
+    "hono": "^4.11.7"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}

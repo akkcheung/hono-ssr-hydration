@@ -1,0 +1,11 @@
+{
+  "version": 3,
+  "sources": ["../../src/islands/Counter/client.js", "../../src/client-main.js"],
+  "sourcesContent": [
+    "const island = document.querySelector('[data-island=\"counter\"]');\nconst state = JSON.parse(island.querySelector('.island-state').textContent);\n\nlet count = state.count;\nconst btn = island.querySelector('#inc')\nconst display = island.querySelector('#count')\n\nconsole.log('island', island)\nconsole.log('state', state)\nconsole.log('btn', btn)\nconsole.log('display', display)\n\nbtn.onclick = () => {\n  count++\n  display.textContent = count\n};\n",
+    "const islandRegistry = {\n  'counter': () =>  import('./islands/Counter/client.js'),\n  // 'cart': () =>  import('./islands/Cart/client.js')\n};\n\ndocument.querySelectorAll('[data-island]').forEach(el => {\n  const name = el.getAttribute('data-island')\n\n  if (islandRegistry[name]){\n      islandRegistry[name]() // Dynamically load the JS only if the island is on page \n  } \n\n})\n"
+  ],
+  "mappings": "gDAAM,EACA,EAEF,EACE,EACA,eALA,EAAS,SAAS,cAAc,yBAAyB,EACzD,EAAQ,KAAK,MAAM,EAAO,cAAc,eAAe,EAAE,WAAW,EAEtE,EAAQ,EAAM,MACZ,EAAM,EAAO,cAAc,MAAM,EACjC,EAAU,EAAO,cAAc,QAAQ,EAE7C,QAAQ,IAAI,SAAU,CAAM,EAC5B,QAAQ,IAAI,QAAS,CAAK,EAC1B,QAAQ,IAAI,MAAO,CAAG,EACtB,QAAQ,IAAI,UAAW,CAAO,EAE9B,EAAI,QAAU,IAAM,CAClB,IACA,EAAQ,YAAc,KCdxB,IAAM,EAAiB,CACrB,QAAW,yCAEb,EAEA,SAAS,iBAAiB,eAAe,EAAE,QAAQ,KAAM,CACvD,IAAM,EAAO,EAAG,aAAa,aAAa,EAE1C,GAAI,EAAe,GACf,EAAe,GAAM,EAG1B",
+  "debugId": "F365A25FB714B31864756E2164756E21",
+  "names": []
+}
